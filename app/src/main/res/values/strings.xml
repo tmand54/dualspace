@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Rename the app here. -->
+    <string name="app_name">TwinSpace</string>
+    <!-- Shown by Android as the name of the work profile (badges, Settings, notifications). -->
+    <string name="space_name">Second space</string>
+    <string name="admin_description">Owns and manages your second space. It has no control over your personal apps or data.</string>
+
+    <!-- Home -->
+    <string name="home_header">Apps in your space</string>
+    <string name="home_hint">Tap to open · touch and hold for options</string>
+    <string name="home_empty_hint">Tap + to add the first app you want a second copy of.</string>
+    <string name="in_your_space">In your second space</string>
+    <string name="app_options">Options</string>
+    <string name="paused_body">Your space is paused. Its apps can\'t run or send notifications.</string>
+
+    <string name="onboarding_title">Use two accounts in the same app</string>
+    <string name="onboarding_body">Create a second space on this phone, add the apps you want a second copy of, and sign in with a different account.</string>
+    <string name="feature_clone_title">Clone almost any app</string>
+    <string name="feature_clone_body">Messaging, social, games: each copy runs on its own, side by side with the original.</string>
+    <string name="feature_separate_title">Fully separate data</string>
+    <string name="feature_separate_body">Accounts, files and settings in the space never mix with your personal ones.</string>
+    <string name="feature_notify_title">Notifications from both</string>
+    <string name="feature_notify_body">Copies keep running in the background and notify you, marked with a small badge.</string>
+    <string name="feature_lock_title">Privacy lock</string>
+    <string name="feature_lock_body">Protect the space with a PIN or your fingerprint.</string>
+    <string name="onboarding_footnote">Android builds the space as a work profile, so its setup screens will say \"work\". Nothing leaves your phone, and the app has no control over your personal apps.</string>
+
+    <string name="unsupported_title">This phone can\'t make a second space</string>
+    <string name="unsupported_body">Its version of Android does not include work profiles, which the second space is built on.</string>
+    <string name="blocked_title">Android won\'t create another space</string>
+    <string name="blocked_body">Android allows only one work profile per phone, and this one already has one (from work, or from another app-cloning app). Remove it in Settings › Accounts › Work, then come back. Some manufacturers also turn this feature off.</string>
+    <string name="inside_title">You\'re inside the space</string>
+    <string name="inside_body">This copy of the app manages the space. Open the app from your personal apps instead.</string>
+
+    <string name="remove_title">Remove %1$s from your space?</string>
+    <string name="remove_body">The copy and all of its data in the space will be deleted. The original app is not affected.</string>
+    <string name="remove_body_system">This app comes with your phone, so it will be hidden from the space. The original app is not affected.</string>
+
+    <!-- Add apps -->
+    <string name="add_apps_title">Add apps</string>
+    <string name="search_apps">Search apps</string>
+    <string name="add_apps_all_added">Every app on your phone is already in your space.</string>
+    <string name="add_apps_no_match">No apps match your search.</string>
+    <string name="add_apps_note">Apps you installed yourself are copied with Android\'s installer, which asks you to confirm each one. The first time, it may also ask you to allow %1$s to install apps.</string>
+    <plurals name="action_add_n_apps">
+        <item quantity="one">Add %d app</item>
+        <item quantity="other">Add %d apps</item>
+    </plurals>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_privacy">Privacy</string>
+    <string name="settings_lock">App lock</string>
+    <string name="settings_lock_summary">Ask for a PIN to open %1$s and its home-screen shortcuts</string>
+    <string name="settings_change_pin">Change PIN</string>
+    <string name="settings_biometric">Unlock with fingerprint or face</string>
+    <string name="settings_biometric_summary">You can always use your PIN instead</string>
+    <string name="settings_space">Space</string>
+    <string name="settings_delete_space">Delete space</string>
+    <string name="settings_delete_space_summary">Removes every app in the space and all of its data</string>
+    <string name="settings_about">How it works</string>
+    <string name="settings_about_body">%1$s uses Android\'s built-in work profile to make a second, sandboxed space on your phone. Each app you add gets its own copy there, with separate data, accounts and notifications. Updates to an app apply to both copies. Apps in the space show a small badge on their icon.</string>
+    <string name="settings_version">Version %1$s</string>
+    <string name="delete_space_title">Delete your space?</string>
+    <string name="delete_space_body">Every app in the space and all of its data will be permanently deleted. Your personal apps are not affected.</string>
+
+    <!-- Lock -->
+    <string name="lock_title">Enter your PIN</string>
+    <string name="lock_subtitle">Your space is locked</string>
+    <string name="lock_wrong_pin">Wrong PIN. Try again.</string>
+    <string name="lock_too_many_attempts">Too many attempts. Try again in 30 seconds.</string>
+    <string name="lock_biometric_title">Unlock your space</string>
+    <string name="lock_use_pin">Use PIN</string>
+    <string name="lock_use_biometric">Use fingerprint or face</string>
+    <string name="set_pin_title">Choose a PIN</string>
+    <string name="set_pin_confirm_title">Enter the PIN again</string>
+    <string name="set_pin_hint" tools:ignore="PluralsCandidate">%1$d to %2$d digits</string>
+    <string name="set_pin_mismatch">The PINs didn\'t match. Choose a PIN again.</string>
+    <string name="set_pin_next">Next</string>
+    <string name="set_pin_done">Turn on lock</string>
+    <string name="pin_delete">Delete digit</string>
+
+    <!-- Actions -->
+    <string name="action_create_space">Create my space</string>
+    <string name="action_add_app">Add app</string>
+    <string name="action_open">Open</string>
+    <string name="action_add_shortcut">Add to home screen</string>
+    <string name="action_app_info">App info</string>
+    <string name="action_remove_from_space">Remove from space</string>
+    <string name="action_remove">Remove</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_back">Back</string>
+    <string name="action_clear">Clear</string>
+    <string name="action_turn_on">Turn on</string>
+    <string name="action_lock_now">Lock now</string>
+
+    <!-- Progress -->
+    <string name="busy_creating">Creating your space…</string>
+    <string name="busy_finishing_setup">Finishing setup…</string>
+    <string name="busy_adding">Adding apps to your space…</string>
+    <string name="busy_removing">Removing app…</string>
+    <string name="busy_deleting">Deleting your space…</string>
+    <string name="working_in_space">Working in your space…</string>
+
+    <!-- Messages -->
+    <string name="msg_space_ready">Your space is ready. Add the apps you want a second copy of.</string>
+    <string name="msg_setup_cancelled">Setup was cancelled</string>
+    <string name="msg_provisioning_unavailable">This phone doesn\'t let apps create a work profile</string>
+    <string name="msg_space_unreachable">Couldn\'t reach your space. Make sure it isn\'t paused and try again.</string>
+    <plurals name="msg_added">
+        <item quantity="one">Added %d app to your space</item>
+        <item quantity="other">Added %d apps to your space</item>
+    </plurals>
+    <string name="msg_add_failed">Couldn\'t add: %1$s</string>
+    <string name="msg_removed">%1$s was removed from your space</string>
+    <string name="msg_remove_failed">%1$s was not removed</string>
+    <string name="msg_space_deleted">Your space was deleted</string>
+    <string name="msg_launch_failed">Couldn\'t open %1$s</string>
+    <string name="msg_app_info_failed">Couldn\'t open app info</string>
+    <string name="msg_shortcut_unsupported">Your launcher doesn\'t support shortcuts</string>
+    <string name="msg_shortcut_broken">This app is no longer in your space</string>
+    <string name="msg_lock_on">App lock is on</string>
+    <string name="msg_lock_off">App lock is off</string>
+
+    <!-- Shortcuts -->
+    <string name="shortcut_long_label">%1$s (second space)</string>
+    <string name="shortcut_disabled">%1$s is no longer in your space</string>
+</resources>

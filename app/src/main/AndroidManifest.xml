@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!--
+      The copy of the app in the personal profile drives the copy inside the space through
+      cross-profile intents. Only an app signed with our own key (i.e. ourselves, in the other
+      profile) may send those commands.
+    -->
+    <permission
+        android:name="${applicationId}.permission.SPACE_COMMAND"
+        android:protectionLevel="signature" />
+
+    <uses-permission android:name="${applicationId}.permission.SPACE_COMMAND" />
+
+    <!-- Installing / removing the copies of apps inside the space. -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
+
+    <uses-feature
+        android:name="android.software.managed_users"
+        android:required="false" />
+
+    <!-- Lets us list every app that has a launcher icon, in either profile. -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+    </queries>
+
+    <application
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.TwinSpace"
+        tools:targetApi="36">
+
+        <!-- ───────────── Personal-profile UI ───────────── -->
+
+        <activity
+            android:name=".ui.MainActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!--
+          The launcher entry is an alias so the copy inside the space can hide its own icon
+          (users always open the app from their personal apps).
+          Keep the name in sync with ProfileSetup.LAUNCHER_ALIAS.
+        -->
+        <activity-alias
+            android:name=".Launcher"
+            android:exported="true"
+            android:targetActivity=".ui.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <!-- Target of the home-screen shortcuts made for cloned apps. -->
+        <activity
+            android:name=".ui.CloneShortcutActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@style/Theme.TwinSpace.Translucent" />
+
+        <!-- ───────────── Space (managed profile) side ───────────── -->
+
+        <receiver
+            android:name=".admin.SpaceAdminReceiver"
+            android:description="@string/admin_description"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:permission="android.permission.BIND_DEVICE_ADMIN">
+            <meta-data
+                android:name="android.app.device_admin"
+                android:resource="@xml/device_admin" />
+            <intent-filter>
+                <action android:name="android.app.action.DEVICE_ADMIN_ENABLED" />
+                <action android:name="android.app.action.PROFILE_PROVISIONING_COMPLETE" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Re-applies the space configuration after an app update. -->
+        <receiver
+            android:name=".admin.UpgradeReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Started inside the new profile once Android has finished creating it. -->
+        <activity
+            android:name=".admin.ProvisioningActivity"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:theme="@style/Theme.TwinSpace.Translucent">
+            <intent-filter>
+                <action android:name="android.app.action.PROVISIONING_SUCCESSFUL" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <!-- Android 10+ provisioning hooks; only the system may call them. -->
+        <activity-alias
+            android:name=".admin.ProvisioningPolicyActivity"
+            android:exported="true"
+            android:permission="android.permission.BIND_DEVICE_ADMIN"
+            android:targetActivity=".admin.ProvisioningActivity">
+            <intent-filter>
+                <action android:name="android.app.action.GET_PROVISIONING_MODE" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.app.action.ADMIN_POLICY_COMPLIANCE" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity-alias>
+
+        <!--
+          Carries out commands sent from the personal profile (clone, remove, delete space).
+          Reached through Android's cross-profile intent forwarder; see ProfileSetup.
+        -->
+        <activity
+            android:name=".admin.ProfileCommandActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|uiMode|density|fontScale|locale|layoutDirection"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:permission="${applicationId}.permission.SPACE_COMMAND"
+            android:theme="@style/Theme.TwinSpace.Translucent">
+            <intent-filter>
+                <action android:name="${applicationId}.action.PING" />
+                <action android:name="${applicationId}.action.CLONE_APPS" />
+                <action android:name="${applicationId}.action.REMOVE_APP" />
+                <action android:name="${applicationId}.action.DESTROY_SPACE" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>
